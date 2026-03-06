@@ -1,4 +1,8 @@
+import { useState } from 'react';
+
 const Search = ({ emojiList, setSearchResults }) => {
+    const [search, setSearch] = useState('');
+
     return (
         <div>
             <h1>Emoji Search</h1>
@@ -7,12 +11,16 @@ const Search = ({ emojiList, setSearchResults }) => {
                 name="search"
                 id="search"
                 placeholder="What emoji are you looking for ?"
+                value={search}
                 onChange={event => {
-                    setSearchResults(
-                        emojiList.filter(emoji =>
-                            emoji.keywords.includes(event.target.value),
-                        ),
-                    );
+                    setSearch(event.target.value);
+                    event.target.value !== ''
+                        ? setSearchResults(
+                              emojiList.filter(emoji =>
+                                  emoji.keywords.includes(event.target.value),
+                              ),
+                          )
+                        : setSearchResults(emojiList.slice(0, 20));
                 }}
             />
         </div>

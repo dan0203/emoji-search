@@ -1,26 +1,26 @@
 import { useState } from 'react';
+import emojiList from './assets/emojiList.json';
 import './App.css';
 import Search from './components/Search';
-import Line from './components/Line';
-import emojiList from './assets/emojiList.json';
+import Lines from './components/Lines';
 
 function App() {
-    const [searchResults, setSearchResults] = useState([]);
+    const [searchResults, setSearchResults] = useState(emojiList.slice(0, 20));
     const [copiedEmoji, setCopiedEmoji] = useState('');
 
     return (
         <>
-            <Search emojiList={emojiList} setSearchResults={setSearchResults} />
-            {searchResults.map((result, index) => {
-                return (
-                    <Line
-                        key={index}
-                        icon={result.symbol}
-                        text={result.title}
-                        setCopiedEmoji={setCopiedEmoji}
-                    />
-                );
-            })}
+            <main>
+                <Search
+                    emojiList={emojiList}
+                    setSearchResults={setSearchResults}
+                />
+
+                <Lines
+                    searchResults={searchResults}
+                    setCopiedEmoji={setCopiedEmoji}
+                />
+            </main>
         </>
     );
 }
